@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Data Science — Amy Tran</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --cream: #f5f0e8;
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --warm-gray: #2e2b28;
+            --gold: #c9a96e;
+            --gold-light: #e8d5b0;
+            --text-muted: #888;
+            --green-dark: #071a0f;
+            --slate-dark: #0d1117;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--black);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 60px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--cream);
+            text-decoration: none;
+        }
+
+        .nav-home {
+            color: var(--cream);
+            font-size: 1.1rem;
+            opacity: 0.75;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s, opacity 0.3s;
+        }
+        .nav-home:hover { color: var(--gold); transform: translateY(-2px); opacity: 1; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-icons a {
+            color: var(--cream);
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            text-decoration: none;
+            opacity: 0.75;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-dropdown::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 20px;
+        }
+
+        .nav-projects-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--cream);
+            opacity: 0.75;
+            cursor: default;
+            transition: color 0.3s, opacity 0.3s;
+        }
+
+        .nav-dropdown:hover .nav-projects-label {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 16px);
+            right: 0;
+            background: rgba(15, 15, 15, 0.97);
+            border: 1px solid #2a2a2a;
+            border-top: 1px solid var(--gold);
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 16px 24px;
+            border-bottom: 1px solid #1a1a1a;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+
+        .dropdown-menu a:last-child { border-bottom: none; }
+
+        .dropdown-menu a:hover {
+            color: var(--gold);
+            padding-left: 32px;
+        }
+
+        /* ── HERO BANNER ── */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 55vh;
+            min-height: 380px;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(0.4) blur(3px);
+            transform: scale(1.06);
+            animation: heroZoom 10s ease forwards;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.06); }
+            to   { transform: scale(1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    to bottom,
+                    rgba(10,10,10,0.2) 0%,
+                    rgba(10,10,10,0.3) 50%,
+                    rgba(10,10,10,0.92) 100%
+            );
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 60px;
+            left: 60px;
+            right: 60px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: slideUp 1s ease 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 300;
+            line-height: 0.95;
+            opacity: 0;
+            animation: slideUp 1s ease 0.5s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── GOLD DIVIDER ── */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        /* ── PROJECT SECTIONS ── */
+        .project-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 520px;
+            overflow: hidden;
+        }
+
+        .project-section.reverse { direction: rtl; }
+        .project-section.reverse > * { direction: ltr; }
+
+        /* ── MEDIA: shared base ── */
+        .project-media {
+            position: relative;
+            overflow: hidden;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── MEDIA: image variant ── */
+        .project-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 40px;
+            display: block;
+            filter: brightness(0.9);
+            transition: filter 0.4s ease, transform 0.6s ease;
+        }
+
+        .project-section:hover .project-media img {
+            filter: brightness(1);
+            transform: scale(1.02);
+        }
+
+        /* ── MEDIA: video (iframe) variant ── */
+        .project-media.video-media {
+            background: #000;
+            padding: 0;
+            align-items: stretch;
+        }
+
+        .project-media.video-media iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            border: none;
+            display: block;
+            filter: brightness(0.9);
+            transition: filter 0.4s ease;
+        }
+
+        .project-section:hover .project-media.video-media iframe {
+            filter: brightness(1);
+        }
+
+        /* ── PROJECT INFO ── */
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 70px 60px;
+            position: relative;
+        }
+
+        .section-charcoal { background-color: var(--charcoal); }
+        .section-green    { background-color: var(--green-dark); }
+        .section-slate    { background-color: var(--slate-dark); }
+        .section-blue     { background-color: #12464D; }
+
+        .project-number {
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 24px;
+            color: var(--cream);
+        }
+
+        .project-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            line-height: 1.85;
+            color: #b0a898;
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .tag {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: 1px solid #3a3a3a;
+            padding: 6px 14px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+        .project-info::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 15%; bottom: 15%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            opacity: 0.25;
+        }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+            transform 0.9s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* ── FOOTER ── */
+        footer {
+            background-color: var(--charcoal);
+            border-top: 1px solid #222;
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--gold-light);
+            opacity: 0.7;
+        }
+
+        .footer-copy {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .footer-icons { display: flex; gap: 24px; }
+        .footer-icons a {
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+
+        .footer-icons a:hover { color: var(--gold); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+    <a href="index.html" class="nav-logo">Amy Tran</a>
+    <div class="nav-right">
+        <a href="index.html" class="nav-home" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+        <div class="nav-icons">
+        <a href="https://github.com/atran742" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/amy-tran-296a21368" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:amytran0704@icloud.com" aria-label="Email"><i class="far fa-envelope"></i></a>
+    </div>
+        <div class="nav-dropdown">
+            <span class="nav-projects-label">Projects</span>
+            <div class="dropdown-menu">
+                <a href="NewVideoGame.html">Video Game Dev</a>
+                <a href="NewWebsites.html">Websites &amp; Apps</a>
+                <a href="electronics.html">Electronics Projects</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Banner -->
+<section class="hero">
+    <img src="../images/survPics.png" alt="AI and Data Science Banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">ML, AI &amp;<br><em>Data Science</em></h1>
+    </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── 01 Stock Kittens── -->
+<div class="project-section reveal">
+    <!-- IMAGE media -->
+    <div class="project-media section-charcoal">
+        <img src="../images/stockKittens.png" alt="Image Captioner App">
+
+    </div>
+    <div class="project-info section-blue">
+          <h2 class="project-title">The Stock<br><em>Kittens</em></h2>
+        <p class="project-desc">
+            An AI agent built in a team of two which allows users to make better decision
+            when it comes to stock trading. The frontend, which was made with React, features a
+            chat feature, Trending stocks, and a dashboard depicting the number of stocks and politicians
+            which have traded. The model uses a politician dataset to trade the stocks and also
+            performs both linear regression and random forests to predict the trend of a certain
+            stock.The Agent uses Ollama as its LLM and a PostgreSQL database as its memory.
+        </p>
+        <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Yahoo Fiance</span>
+            <span class="tag">React</span>
+            <span class="tag">Linear Regression</span>
+            <span class="tag">Random Forests</span>
+            <span class="tag">Ollama</span>
+        </div>
+    </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ── 02 ASL Hand Tracker ── -->
+<div class="project-section reverse reveal">
+    <!-- VIDEO media — note the added "video-media" class -->
+    <div class="project-media video-media">
+        <iframe
+                src="https://www.youtube.com/embed/RnvIn0q0UFg?si=6AhATbgFI5eckStA&autoplay=1&mute=1&loop=1&playlist=RnvIn0q0UFg"
+                allow="autoplay; encrypted-media" allowfullscreen>
+        </iframe>
+    </div>
+    <div class="project-info section-slate">
+        <h2 class="project-title">ASL<br><em>Keyboard</em></h2>
+        <p class="project-desc">
+            A personal project created using MediaPipe Hands which allows users to practice
+            their ASL skills. Trained on personal collected data and trained using Random Forests,
+            users should be able to hold up an ASL alphabet letter, get a prediction, and enter
+            that prediction into the text box to create a fun message. The model also allows
+            for users to delete letters and add spaces in their message.
+        </p>
+        <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Mediapipe Hands</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Computer Vision</span>
+        </div>
+    </div>
+</div>
+
+<!-- ── 01 Image Captioner ── -->
+<div class="project-section reveal">
+    <!-- IMAGE media -->
+    <div class="project-media section-charcoal">
+        <img src="../images/imageCapt.png" alt="Image Captioner App">
+    </div>
+    <div class="project-info section-green">
+        <h2 class="project-title">The Image<br><em>Captioner</em></h2>
+        <p class="project-desc">
+            An application built with cv2, YOLO, BLIP, and Tkinter alongside a team of 4.
+            Users can input any video or image and the app will automatically identify objects.
+            I designed the entire frontend and helped select the AI models powering the detections.
+        </p>
+        <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">YOLO</span>
+            <span class="tag">BLIP</span>
+            <span class="tag">cv2</span>
+            <span class="tag">Tkinter</span>
+        </div>
+    </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ── 02 Surveillance Research ── -->
+<div class="project-section reverse reveal">
+    <div class="project-media section-charcoal">
+        <img src="../images/survPics.png" alt="Image Captioner App">
+    </div>
+    <div class="project-info section-slate">
+        <h2 class="project-title">Surveillance<br><em>Research</em></h2>
+        <p class="project-desc">
+            A two-person research project investigating how U.S. law enforcement agencies
+            use surveillance technologies and what that means for public privacy. Using four
+            datasets, we built graphs and visualizations, applied SQL to find trends, and
+            trained a Random Forest classification model to predict the probability of each
+            technology being used by a given agency type. Model accuracy was evaluated
+            using F1 scores for precision and recall.
+        </p>
+        <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Data Viz</span>
+            <span class="tag">F1 Score</span>
+        </div>
+    </div>
+</div>
+
+
+<!-- Footer -->
+<!-- <footer>
+    <span class="footer-name">Amy Tran</span>
+    <span class="footer-copy">© 2025 — AI &amp; Data Science</span>
+    <div class="footer-icons">
+        <a href="https://github.com/atran742" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/amy-tran-296a21368" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:amytran0704@icloud.com"><i class="far fa-envelope"></i></a>
+    </div>
+</footer> -->
+
+<script>
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
