@@ -345,6 +345,22 @@
       transition: all 0.3s ease;
     }
 
+    .signmeup-images {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px;
+  overflow: hidden;
+}
+
+.signmeup-images img {
+  width: calc(50% - 8px);
+  height: 380px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
     .project-cta:hover {
       background: var(--gold);
       color: var(--black);
@@ -451,6 +467,40 @@
   </section>
 
   <div class="gold-divider"></div>
+
+
+  <!-- ── SignmeUp ── -->
+<div class="project-section reveal ss">
+  <div class="project-media section-dark signmeup-images">
+    <img src="../images/sigmmeupDash.png" alt="SignMeUp dashboard">
+    <img src="../images/signmeuplog.png" alt="SignMeUp login page">
+  </div>
+
+  <div class="project-info section-brown">
+    <h2 class="project-title">SignMeUp<br><em></em></h2>
+    <p class="project-desc">
+      A web application which helps students and staff navigate course registration,
+      student records, class registration, and student grades. Our system is built
+      to support four types of users: students, faculty, staff, and administrators.
+      The application holds five different subsystems.
+
+      The application uses PostgreSQL for the database and is hosted on Neon.
+      Our backend uses Node.js and an Express API to handle requests and responses.
+      The frontend is built with HTML/CSS/JS. The application allows multiple users
+      to use the application at once and allows documents to be printed.
+      Unit testing was conducted for each requirement of our application.
+    </p>
+
+    <div class="project-tags">
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Express.js</span>
+      <span class="tag">HTML/CSS/JS</span>
+      <span class="tag">Unit Testing</span>
+    </div>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
 
 <!--  Closet App-->
   <div class="project-section reverse reveal">

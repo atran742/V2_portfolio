@@ -359,6 +359,29 @@
             opacity: 0.25;
         }
 
+        .project-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      padding: 14px 28px;
+      border: 1px solid var(--gold);
+      width: fit-content;
+      transition: all 0.3s ease;
+    }
+
+    .project-cta:hover {
+      background: var(--gold);
+      color: var(--black);
+      gap: 18px;
+    }
+
+    .project-cta::after { content: '→'; }
+
         /* ── SCROLL REVEAL ── */
         .reveal {
             opacity: 0;
@@ -439,6 +462,43 @@
 </section>
 
 <div class="gold-divider"></div>
+
+
+<!-- ── Medical voice agent ── -->
+<div class="project-section reverse reveal">
+    <div class="project-media video-media">
+        <iframe src="https://www.loom.com/embed/ede33ea18fb5446dbdf6dd002b8bd0f0?&autoplay=1&mute=1" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+    </div>
+    <div class="project-info section-slate">
+        <h2 class="project-title">Medical<br><em>Voice Agent</em></h2>
+        <p class="project-desc">
+            A voice agent built during an SDx hackathon. The voice agent 
+            calls and checks in on elderly patients 
+            living at home. The agent talks to the patient and compares todays information based
+             on a baseline and write a summary 
+            to the paitents caregiver. Alerts are sent to humans if there is anything
+             which sounds serious that the paitent might be experiencing. 
+            The agent never makes offical diagonisis or prescribes medications. 
+            The voice agent was build using ElevenLabs (using my teammates voice)
+            and Daytona which acts as the sandbox for the agent. 
+        </p>
+        <div class="project-tags">
+            <span class="tag">Daytona</span>
+            <span class="tag">Elevenlabs</span>
+            <span class="tag">Voice Agent</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Python</span>
+        </div>
+
+        <a href="https://still-kicking.vercel.app/" target="_blank" class="project-cta">Nurse Dashboard</a>
+       <br> 
+        <a href="https://still-kicking.vercel.app/patient/walt" target="_blank" class="project-cta">Walters Call Screen</a>
+   
+    </div>
+</div>
+
+
+
 
 <!-- ── 01 Stock Kittens── -->
 <div class="project-section reveal">
